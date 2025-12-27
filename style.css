@@ -1,0 +1,229 @@
+:root {
+    --bg-color: #0f172a;
+    --modal-bg: #1e293b;
+    --text-color: #f8fafc;
+    --accent-color: #fcd34d;
+    --modal-border: #ef4444;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
+}
+
+.sky {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.title-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    /* Let clicks pass through to stars */
+}
+
+h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff00de, 0 0 30px #ff00de;
+    color: #fff;
+}
+
+p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.star {
+    position: absolute;
+    background: var(--star-color, white);
+    cursor: pointer;
+    /* transition: transform 0.2s ease; */
+    /* transition causes lag with clip-path sometimes, keeping it simple */
+    transition: transform 3s ease-out, filter 0.3s;
+    filter: drop-shadow(0 0 5px var(--star-color, white));
+    will-change: transform;
+}
+
+.star:hover {
+    transform: scale(1.5);
+    background: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-color);
+    /* Note: box-shadow might look boxy on shapes, but color shift is main signal */
+    filter: drop-shadow(0 0 10px var(--accent-color));
+}
+
+/* Move stars when modal is open */
+.star-flow .star {
+    transform: translate(-100vw, -50vh);
+    /* Move diagonally up-left */
+    transition: transform 20s linear;
+    /* Slow drift */
+}
+
+/* North Star Styling */
+/* Moon Styling */
+#moon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at 30% 30%, #fefce8, #e5e5e5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 30px #fefce8, 0 0 60px rgba(255, 255, 255, 0.4);
+    z-index: 5;
+    animation: moonPulse 4s infinite alternate;
+    cursor: pointer;
+}
+
+#moon:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 50px #fefce8, 0 0 100px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes moonPulse {
+    0% {
+        opacity: 0.9;
+        box-shadow: 0 0 30px #fefce8, 0 0 60px rgba(255, 255, 255, 0.4);
+    }
+
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 40px #fefce8, 0 0 80px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Cartoon Santa Animation */
+#cartoon-santa {
+    position: absolute;
+    width: 300px;
+    /* Bigger for the sleigh image */
+    z-index: 8;
+    pointer-events: none;
+    /* Let clicks pass through */
+    animation: flyDiagonal 20s linear infinite -10s;
+    /* Start mid-flight */
+    mix-blend-mode: multiply;
+    /* Helps if image has white background */
+}
+
+@keyframes flyDiagonal {
+    0% {
+        right: -400px;
+        top: 110%;
+        /* Start below screen */
+    }
+
+    100% {
+        right: 110%;
+        /* End off-screen left */
+        top: -10%;
+        /* End above screen */
+    }
+}
+
+
+/* Twinkle Animation */
+@keyframes twinkle {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: var(--modal-bg);
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    border: 2px solid var(--modal-border);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #cbd5e1;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+#modal-title {
+    font-family: 'Mountains of Christmas', cursive;
+    color: var(--accent-color);
+    font-size: 2.5rem;
+    margin-top: 0;
+}
+
+#modal-description {
+    line-height: 1.6;
+}
